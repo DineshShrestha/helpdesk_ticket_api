@@ -9,6 +9,7 @@ defmodule HelpdeskTicketApiWeb.Router do
     pipe_through :api
 
     post "/tickets", TicketController, :create
+    get "/tickets", TicketController, :index
   end
 
   # Enable LiveDashboard and Swoosh mailbox preview in development

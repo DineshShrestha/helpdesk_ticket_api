@@ -22,4 +22,19 @@ defmodule HelpdeskTicketApiWeb.TicketController do
         |> json(%{errors: %{detail: "ticket could not be created"}})
     end
   end
+
+  def index(conn, _params) do
+    tickets = Tickets.list_tickets()
+
+    data =
+      Enum.map(tickets, fn ticket ->
+        %{
+          id: ticket.id,
+          title: ticket.title,
+          description: ticket.description
+        }
+      end)
+
+    json(conn, %{data: data})
+  end
 end

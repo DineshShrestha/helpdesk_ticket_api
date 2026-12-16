@@ -43,4 +43,31 @@ defmodule HelpdeskTicketApiWeb.TicketControllerTest do
 
     assert Repo.aggregate(Ticket, :count) == 0
   end
+
+  test "GET /api/tickets returns an empty list when there are no tickets", %{conn: conn} do
+    conn = get(conn, ~p"/api/tickets")
+
+    assert %{"data" => []} == json_response(conn, 200)
+  end
+
+  test "GET /api/tickets returns a saved ticket", %{conn: conn} do
+    alias HelpdeskTicketApi.Tickets
+
+    {:ok, ticket} =
+      Tickets.create_ticket(%{
+        title: "Lost Connection",
+        description: "The camera server lost its network connection. Live feeds are unavailable"
+      })
+
+    ticket_id = ticket.id
+    conn = get(conn, ~p"/api/tickets")
+
+    assert %{
+             "data" => [
+               %{
+                 "id" => ^ticket_id
+               }
+             ]
+           } = json_response(conn, 200)
+  end
 end
