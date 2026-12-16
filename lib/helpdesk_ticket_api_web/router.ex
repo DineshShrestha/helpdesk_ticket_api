@@ -10,6 +10,7 @@ defmodule HelpdeskTicketApiWeb.Router do
 
     post "/tickets", TicketController, :create
     get "/tickets", TicketController, :index
+    patch "/tickets/:id/close", TicketController, :close
   end
 
   # Enable LiveDashboard and Swoosh mailbox preview in development

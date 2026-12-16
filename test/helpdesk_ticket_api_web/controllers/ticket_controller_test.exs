@@ -2,6 +2,7 @@ defmodule HelpdeskTicketApiWeb.TicketControllerTest do
   use HelpdeskTicketApiWeb.ConnCase
   alias HelpdeskTicketApi.Repo
   alias HelpdeskTicketApi.Tickets.Ticket
+  alias HelpdeskTicketApi.Tickets
 
   test "POST /api/tickets create an open ticket", %{conn: conn} do
     params = %{
@@ -51,8 +52,6 @@ defmodule HelpdeskTicketApiWeb.TicketControllerTest do
   end
 
   test "GET /api/tickets returns a saved ticket", %{conn: conn} do
-    alias HelpdeskTicketApi.Tickets
-
     {:ok, ticket} =
       Tickets.create_ticket(%{
         title: "Lost Connection",
@@ -69,5 +68,23 @@ defmodule HelpdeskTicketApiWeb.TicketControllerTest do
                }
              ]
            } = json_response(conn, 200)
+  end
+
+  test "PATCH /api/tickets/:id/close closes an open ticket", %{conn: conn} do
+    {:ok, ticket} =
+      Tickets.create_ticket(%{
+        title: "Close Ticket",
+        description: "Close the open ticket",
+        status: "closed"
+      })
+
+    conn = patch(conn, ~p"/api/tickets/#{ticket.id}/close")
+    ticket_id = ticket.id
+
+    assert %{
+             "data" => %{"id" => ^ticket_id, "status" => "closed"}
+           } = json_response(conn, 200)
+
+    assert Repo.reload!(ticket).status == "closed"
   end
 end
