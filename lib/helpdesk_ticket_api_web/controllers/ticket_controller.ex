@@ -19,7 +19,7 @@ defmodule HelpdeskTicketApiWeb.TicketController do
       {:error, _changeset} ->
         conn
         |> put_status(:unprocessable_entity)
-        |> json(%{errors: %{detail: "ticket could not created"}})
+        |> json(%{errors: %{detail: "ticket could not be created"}})
     end
   end
 end
