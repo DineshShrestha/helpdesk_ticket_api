@@ -7,6 +7,8 @@ defmodule HelpdeskTicketApiWeb.Router do
 
   scope "/api", HelpdeskTicketApiWeb do
     pipe_through :api
+
+    post "/tickets", TicketController, :create
   end
 
   # Enable LiveDashboard and Swoosh mailbox preview in development

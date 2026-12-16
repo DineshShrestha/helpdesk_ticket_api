@@ -1,0 +1,25 @@
+defmodule HelpdeskTicketApiWeb.TicketController do
+  use HelpdeskTicketApiWeb, :controller
+  alias HelpdeskTicketApi.Tickets
+
+  def create(conn, %{"ticket" => ticket_params}) do
+    case Tickets.create_ticket(ticket_params) do
+      {:ok, ticket} ->
+        conn
+        |> put_status(:created)
+        |> json(%{
+          data: %{
+            id: ticket.id,
+            title: ticket.title,
+            description: ticket.description,
+            status: ticket.status
+          }
+        })
+
+      {:error, _changeset} ->
+        conn
+        |> put_status(:unprocessable_entity)
+        |> json(%{errors: %{detail: "ticket could not created"}})
+    end
+  end
+end
