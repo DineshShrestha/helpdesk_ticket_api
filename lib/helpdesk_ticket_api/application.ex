@@ -10,7 +10,8 @@ defmodule HelpdeskTicketApi.Application do
     children = [
       HelpdeskTicketApiWeb.Telemetry,
       HelpdeskTicketApi.Repo,
-      {DNSCluster, query: Application.get_env(:helpdesk_ticket_api, :dns_cluster_query) || :ignore},
+      {DNSCluster,
+       query: Application.get_env(:helpdesk_ticket_api, :dns_cluster_query) || :ignore},
       {Phoenix.PubSub, name: HelpdeskTicketApi.PubSub},
       # Start a worker by calling: HelpdeskTicketApi.Worker.start_link(arg)
       # {HelpdeskTicketApi.Worker, arg},
