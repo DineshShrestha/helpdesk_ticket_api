@@ -87,4 +87,9 @@ defmodule HelpdeskTicketApiWeb.TicketControllerTest do
 
     assert Repo.reload!(ticket).status == "closed"
   end
+
+  test "PATCH /api/tickets/:id/close returns 404 for missing ticked", %{conn: conn} do
+    conn = patch(conn, ~p"/api/tickets/123/close")
+    assert conn.status == 404
+  end
 end

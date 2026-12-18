@@ -47,10 +47,10 @@ defmodule HelpdeskTicketApiWeb.TicketController do
         |> put_status(:ok)
         |> json(%{data: %{id: closed.id, status: closed.status}})
 
-      {:error, _changeset} ->
+      {:error, :ticket_not_found} ->
         conn
-        |> put_status(:unprocessable_entity)
-        |> json(%{errors: %{detail: "ticket could not be created"}})
+        |> put_status(:not_found)
+        |> json(%{errors: %{detail: "ticket not found"}})
     end
   end
 end
