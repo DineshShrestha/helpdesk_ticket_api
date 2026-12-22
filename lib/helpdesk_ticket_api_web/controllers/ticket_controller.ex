@@ -39,18 +39,25 @@ defmodule HelpdeskTicketApiWeb.TicketController do
   end
 
   def close(conn, %{"id" => id}) do
-    ticket = Tickets.close_ticket(id)
+    with {ticket_id, ""} when ticket_id > 0 <- Integer.parse(id) do
+      ticket = Tickets.close_ticket(ticket_id)
 
-    case ticket do
-      {:ok, closed} ->
-        conn
-        |> put_status(:ok)
-        |> json(%{data: %{id: closed.id, status: closed.status}})
+      case ticket do
+        {:ok, closed} ->
+          conn
+          |> put_status(:ok)
+          |> json(%{data: %{id: closed.id, status: closed.status}})
 
-      {:error, :ticket_not_found} ->
+        {:error, :ticket_not_found} ->
+          conn
+          |> put_status(:not_found)
+          |> json(%{errors: %{detail: "ticket not found"}})
+      end
+    else
+      _ ->
         conn
-        |> put_status(:not_found)
-        |> json(%{errors: %{detail: "ticket not found"}})
+        |> put_status(:bad_request)
+        |> json(%{errors: %{detail: "Invalid ticket ID"}})
     end
   end
 end

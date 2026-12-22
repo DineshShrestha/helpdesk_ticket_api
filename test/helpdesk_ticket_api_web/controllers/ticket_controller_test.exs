@@ -92,4 +92,16 @@ defmodule HelpdeskTicketApiWeb.TicketControllerTest do
     conn = patch(conn, ~p"/api/tickets/123/close")
     assert conn.status == 404
   end
+
+  test "closing a ticket rejects invalid ID" do
+    for id <- ["abc", "12x", "0"] do
+      conn = patch(build_conn(), ~p"/api/tickets/#{id}/close")
+
+      assert json_response(conn, 400) == %{
+               "errors" => %{
+                 "detail" => "Invalid ticket ID"
+               }
+             }
+    end
+  end
 end
